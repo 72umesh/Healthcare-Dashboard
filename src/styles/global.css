@@ -27,3 +27,18 @@ body {
   justify-content: center;
   align-items: center;
 }
+
+button {
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.primary_button {
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  background: var(--color-darkblue);
+  color: #fff;
+}

@@ -1,15 +1,23 @@
+import { useState } from "react";
 import DashboardOverview from "./subcomponents/DashboardOverview";
 import CalendarView from "./subcomponents/CalendarView";
 import ActivityFeed from "./subcomponents/ActivityFeed";
 import UpcomingSchedule from "./subcomponents/UpcomingSchedule";
 
-function DashboardMainContent() {
+function DashboardMainContent({ today, appointments }) {
+  const [selectedDate, setSelectedDate] = useState(today);
+
   return (
     <div className="dashboardMainComponent">
       <DashboardOverview />
-      <CalendarView />
+      <CalendarView
+        today={today}
+        appointments={appointments}
+        selectedDate={selectedDate}
+        onSelectDate={setSelectedDate}
+      />
       <ActivityFeed />
-      <UpcomingSchedule />
+      <UpcomingSchedule today={today} appointments={appointments} onSelect={setSelectedDate} />
     </div>
   );
 }

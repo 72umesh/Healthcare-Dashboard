@@ -1,12 +1,14 @@
 .dashboardMainComponent {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  grid-template-rows: repeat(4, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  margin-bottom: 1rem;
 }
+
 /* DashboardOverview */
 .dashboardMainComponent > :nth-child(1) {
   grid-column: 1 /4;
-  grid-row: 1 / 4;
+  grid-row: 1 / 5;
 }
 /* CalendarView */
 .dashboardMainComponent > :nth-child(2) {
@@ -16,12 +18,12 @@
 /* ActivityFeed */
 .dashboardMainComponent > :nth-child(3) {
   grid-column: 1 / 4;
-  grid-row: 4 / 5;
+  grid-row: 5 / 6;
 }
 /* UpcomingSchedule */
 .dashboardMainComponent > :nth-child(4) {
   grid-column: 4 / 7;
-  grid-row: 3 / 5;
+  grid-row: 3 / 6;
 }
 
 @media (max-width: 1100px) {
@@ -52,3 +54,4 @@
     flex-direction: column;
   }
 }
+

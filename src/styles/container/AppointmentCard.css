@@ -1,12 +1,16 @@
 .appointmentCard {
-  padding: 10px 15px;
-  border-radius: 15px;
-}
-.appointmentCard_header > h3 {
   display: flex;
-  flex-direction: row;
-  gap: 2rem;
+  flex-direction: column;
+  padding: 12px 15px;
+  border-radius: 15px;
+  background: var(--color-lightdarkblue);
 }
-.appointment_time {
-  font-weight: 600;
+.appointmentCard_body { display: flex; flex-direction: column; gap: 0.15rem; width: 100%; }
+.appointmentCard_header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 1.1rem;
 }
+.appointment_time { font-weight: 600; }
+.cancel_button { align-self: flex-end; text-decoration: underline; font-size: 0.9rem; }

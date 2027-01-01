@@ -1,96 +1,77 @@
 .calendarView {
-  background-color: var(--color-lightblue);
-
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
+  padding: 1rem;
+  border-radius: 15px;
+  background: var(--color-lightblue);
+  align-self: start;
+  height: fit-content;
 }
 .calendar_header {
-  margin: 0.5rem 1.5rem 0.8rem;
-}
-.calendar_header > h3 {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.9rem;
+  color: var(--color-darkblue);
 }
 .arrow_container {
   display: flex;
-  gap: 1.5rem;
+  align-items: center;
+  gap: 0.5rem;
 }
-.calendar_header > h3 {
-  color: var(--color-darkblue);
+.arrow_container button {
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+}
+.arrow_container button:hover {
+  background: var(--color-lightdarkblue);
 }
 
 .calendar_grid {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-around;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(3px, 0.8vw, 10px);
 }
 .day_column {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 5px 10px;
+  gap: 0.45rem;
+  padding: 10px 0;
+  border: 2px solid transparent;
   border-radius: 10px;
-
-  background-color: var(--color-lightdarkblue);
+  background: var(--color-lightdarkblue);
+  text-align: center;
 }
-.day_column > * {
-  margin: 0.3rem 0;
+.day_column:hover {
+  border-color: var(--color-darkblue);
 }
-.calendar_appointment {
-  display: flex;
-  gap: 2rem;
-  margin: 0 1rem;
+.day_column.today strong {
+  text-decoration: underline 3px var(--color-lightcyan);
+  text-underline-offset: 4px;
 }
-.calendar_appointment > :nth-child(1) {
-  background-color: var(--color-darkblue);
+.day_column.selected {
+  background: var(--color-darkblue);
   color: #fff;
 }
-.calendar_appointment > :nth-child(2) {
-  background-color: var(--color-lightdarkblue);
+.slot {
+  font-size: clamp(0.72rem, 2.6vw, 0.95rem);
 }
-@media (max-width: 1150px) {
-  .calendar_grid {
-    flex-direction: column;
-    align-items: center;
-    gap: 1.5rem;
-  }
-  .day_column {
-    flex-direction: row;
-    gap: 0.5rem;
-    width: 50%;
-    padding: 0.5rem 1rem;
-  }
-  .calendar_appointment {
-    flex-direction: column;
-    width: 80%;
-    margin: 0 auto;
-  }
+
+.calendar_appointment {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
 }
-@media (max-width: 900px) {
-  .calendar_grid {
-    flex-direction: row;
-    margin: 0 1rem;
-  }
-  .day_column {
-    flex-direction: column;
-    padding: 10px;
-  }
-  .calendar_appointment {
-    flex-direction: row;
-    margin-top: 1rem;
-  }
+.calendar_appointment > .appointmentCard:first-child {
+  background: var(--color-darkblue);
+  color: #fff;
 }
-@media (max-width: 600px) {
-  .calendar_grid {
-    flex-direction: column;
-  }
-  .day_column {
-    flex-direction: row;
-    width: 80%;
-    text-align: center;
-  }
-  .calendar_appointment {
-    flex-direction: column;
-  }
+.empty_day {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
 }
