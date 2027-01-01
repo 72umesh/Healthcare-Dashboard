@@ -19,7 +19,7 @@
 .statusbar_container {
   width: 100%;
   height: 8px;
-  background-color: var(--color-lightgrey);
+  background-color: var(--color-track);
   border-radius: 10px;
   overflow: hidden;
 }

@@ -1,3 +1,4 @@
+import "@fontsource-variable/inconsolata";
 import "./styles/global.css";
 
 // Components
