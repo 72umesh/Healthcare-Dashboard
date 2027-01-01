@@ -1,4 +1,4 @@
-import activityData from "../../data/activityFeedDAta";
+import activityData from "../../data/activityFeedData";
 
 function ActivityFeed() {
   return (

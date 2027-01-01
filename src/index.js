@@ -1,7 +1,7 @@
 import "./styles/global.css";
 
 // Components
-import "./styles/components/header.css";
+import "./styles/components/Header.css";
 import "./styles/components/SideBar.css";
 import "./styles/components/DashboardMainContent.css";
 
