@@ -21,3 +21,25 @@
     display: none;
   }
 }
+.toast_region {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  white-space: nowrap;
+  padding: 0.7rem 1.2rem;
+  border-radius: 10px;
+  background: var(--color-darkblue);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+.toast button {
+  color: var(--color-lightcyan);
+  font-weight: 700;
+}

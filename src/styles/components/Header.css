@@ -41,7 +41,7 @@
   display: flex;
   gap: 10px;
 }
-.user_profile > div {
+.user_profile > * {
   width: 2rem;
   height: 2rem;
   border-radius: 5px;

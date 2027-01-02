@@ -5,6 +5,7 @@ import "./styles/global.css";
 import "./styles/components/Header.css";
 import "./styles/components/SideBar.css";
 import "./styles/components/DashboardMainContent.css";
+import "./styles/components/Modal.css";
 
 // Sub Components
 import "./styles/subcomponents/DashboardOverview.css";

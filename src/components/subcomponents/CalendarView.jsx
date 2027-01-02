@@ -50,11 +50,19 @@ function CalendarView({ today, appointments, selectedDate, onSelectDate }) {
 
       <div className="calendar_appointment">
         {selected.map((a) => (
-          <AppointmentCard key={a.id} appointment={a} showDoctor />
+          <AppointmentCard
+            key={a.id}
+            appointment={a}
+            showDoctor
+            onCancel={a.date >= today ? () => onCancel(a.id) : undefined}
+          />
         ))}
         {!selected.length && (
           <div className="empty_day">
             No appointments on {format(selectedDate, { day: "numeric", month: "short" })}.
+            {selectedDate >= today && (
+              <button className="primary_button" onClick={() => onBook(selectedDate)}>Book one</button>
+            )}
           </div>
         )}
       </div>

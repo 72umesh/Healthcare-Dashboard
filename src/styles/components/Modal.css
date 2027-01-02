@@ -1,0 +1,54 @@
+.modal {
+  margin: auto;
+  width: min(420px, 92vw);
+  border: none;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+}
+.modal::backdrop {
+  background: rgb(29 38 125 / 0.35);
+}
+.modal_body {
+  padding: 1.25rem;
+}
+.modal_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  color: var(--color-darkblue);
+}
+.modal_header button {
+  font-size: 1.5rem;
+  padding: 0 0.4rem;
+}
+.booking_form,
+.booking_form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.booking_form {
+  gap: 0.9rem;
+}
+.booking_form input,
+.booking_form select {
+  font: inherit;
+  width: 100%;
+  min-width: 0;
+  padding: 0.55rem;
+  border: 2px solid var(--color-lightdarkblue);
+  border-radius: 8px;
+  background: #fff;
+}
+.booking_form .primary_button {
+  text-align: center;
+}
+.form_row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.form_error {
+  color: #a52a2a;
+}

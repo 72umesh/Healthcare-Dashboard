@@ -1,4 +1,4 @@
-function Header() {
+function Header({ onAdd }) {
   return (
     <header className="header">
       <div className="header_container">
@@ -12,7 +12,13 @@ function Header() {
         </div>
         <div className="user_profile">
           <div className="user_profile_picture flex-center">👦🏻</div>
-          <div className="user_profile_add flex-center">+</div>
+          <button
+            className="user_profile_add flex-center"
+            onClick={onAdd}
+            aria-label="Book appointment"
+          >
+            +
+          </button>
         </div>
       </div>
     </header>
