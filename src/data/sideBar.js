@@ -6,38 +6,16 @@ import { IoChatbubbleEllipsesOutline } from "react-icons/io5";
 import { FaPhone } from "react-icons/fa6";
 
 const general = [
-  {
-    logo: MdWidgets,
-    title: "DashBoard",
-  },
-  {
-    logo: MdHistory,
-    title: "History",
-  },
-
-  {
-    logo: FaCalendarAlt,
-    title: "Calendar",
-  },
-  {
-    logo: CiSquarePlus,
-    title: "Appointments",
-  },
-  {
-    logo: FcStatistics,
-    title: "Statistics",
-  },
+  { logo: MdWidgets, title: "Dashboard", target: "overview" },
+  { logo: MdHistory, title: "History", action: "history" },
+  { logo: FaCalendarAlt, title: "Calendar", target: "calendar" },
+  { logo: CiSquarePlus, title: "Appointments", target: "schedule" },
+  { logo: FcStatistics, title: "Statistics", target: "activity" },
 ];
 
 const tools = [
-  {
-    logo: IoChatbubbleEllipsesOutline,
-    title: "Chat",
-  },
-  {
-    logo: FaPhone,
-    title: "Support",
-  },
+  { logo: IoChatbubbleEllipsesOutline, title: "Chat" },
+  { logo: FaPhone, title: "Support" },
 ];
 
 export default { general, tools };

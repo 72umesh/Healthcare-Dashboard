@@ -4,6 +4,7 @@ import DashboardMainContent from "./components/DashboardMainContent";
 import Header from "./components/Header";
 import SideBar from "./components/SideBar";
 import BookingModal from "./components/BookingModal";
+import HistoryModal from "./components/HistoryModal";
 import useAppointments from "./hooks/useAppointments";
 import { toISO } from "./utils/date";
 
@@ -13,12 +14,29 @@ function App() {
   const [selectedDate, setSelectedDate] = useState(today);
   const [bookingDate, setBookingDate] = useState(null);
   const [toast, setToast] = useState(null);
+  const [showHistory, setShowHistory] = useState(false);
+  const [activeLink, setActiveLink] = useState("Dashboard");
 
   useEffect(() => {
     if (!toast) return;
     const timer = setTimeout(() => setToast(null), 4000);
     return () => clearTimeout(timer);
   }, [toast]);
+
+  const goTo = (id) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  const openDate = (date) => {
+    setSelectedDate(date);
+    goTo("calendar");
+  };
+
+  const handleNav = (link) => {
+    if (link.action === "history") return setShowHistory(true);
+    if (!link.target) return setToast({ text: `${link.title} is not part of this demo.` });
+    setActiveLink(link.title);
+    goTo(link.target);
+  };
 
   const handleBook = (appointment) => {
     add(appointment);
@@ -35,12 +53,13 @@ function App() {
   return (
     <div className="app">
       <Header
-        onAdd={() =>
-          setBookingDate(selectedDate < today ? today : selectedDate)
-        }
+        today={today}
+        appointments={appointments}
+        onSelectDate={openDate}
+        onAdd={() => setBookingDate(selectedDate < today ? today : selectedDate)}
       />
       <main className="main_layout">
-        <SideBar />
+        <SideBar active={activeLink} onNavigate={handleNav} />
         <DashboardMainContent
           today={today}
           appointments={appointments}
@@ -58,6 +77,14 @@ function App() {
           appointments={appointments}
           onSave={handleBook}
           onClose={() => setBookingDate(null)}
+        />
+      )}
+
+      {showHistory && (
+        <HistoryModal
+          today={today}
+          appointments={appointments}
+          onClose={() => setShowHistory(false)}
         />
       )}
 

@@ -15,7 +15,8 @@
   align-self: flex-start;
   margin: 15px 0;
 }
-.navbar_general .navigation_links:first-child {
+.navigation_links.active,
+.navigation_links:hover {
   color: var(--color-darkblue);
 }
 .navbar_general {
@@ -35,4 +36,10 @@
 }
 .link_logo {
   font-size: 1.2rem;
+}
+.navigation_links {
+  width: 100%;
+}
+.link_title {
+  font-weight: 700;
 }

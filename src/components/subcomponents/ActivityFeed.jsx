@@ -2,7 +2,7 @@ import activityData from "../../data/activityFeedData";
 
 function ActivityFeed() {
   return (
-    <div className="activityFeed">
+    <div className="activityFeed" id="activity">
       <div className="activityFeed_container">
         <div className="activityFeed_header">
           <h4>Activity</h4>
