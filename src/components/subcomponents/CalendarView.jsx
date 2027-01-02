@@ -2,7 +2,7 @@ import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import AppointmentCard from "../container/AppointmentCard";
 import { addDays, format, startOfWeek } from "../../utils/date";
 
-function CalendarView({ today, appointments, selectedDate, onSelectDate }) {
+function CalendarView({ today, appointments, selectedDate, onSelectDate, onBook, onCancel }) {
   const monday = startOfWeek(selectedDate);
   const week = Array.from({ length: 7 }, (_, i) => addDays(monday, i));
   const onDate = (date) => appointments.filter((a) => a.date === date);
