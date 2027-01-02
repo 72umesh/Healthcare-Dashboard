@@ -4,7 +4,12 @@ import ActivityFeed from "./subcomponents/ActivityFeed";
 import UpcomingSchedule from "./subcomponents/UpcomingSchedule";
 
 function DashboardMainContent({
-  today, appointments, selectedDate, onSelectDate, onBook, onCancel,
+  today,
+  appointments,
+  selectedDate,
+  onSelectDate,
+  onBook,
+  onCancel,
 }) {
   return (
     <div className="dashboardMainComponent">
@@ -17,8 +22,17 @@ function DashboardMainContent({
         onBook={onBook}
         onCancel={onCancel}
       />
-      <ActivityFeed />
-      <UpcomingSchedule today={today} appointments={appointments} onSelect={onSelectDate} />
+      <ActivityFeed
+        today={today}
+        selectedDate={selectedDate}
+        appointments={appointments}
+        onSelectDate={onSelectDate}
+      />
+      <UpcomingSchedule
+        today={today}
+        appointments={appointments}
+        onSelect={onSelectDate}
+      />
     </div>
   );
 }
