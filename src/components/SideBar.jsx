@@ -1,6 +1,6 @@
 import sideBar from "../data/sideBar";
 
-function SideBar({ active, onNavigate }) {
+function SideBar({ open, active, onNavigate }) {
   const renderLinks = (links) =>
     links.map((link) => (
       <button
@@ -14,7 +14,7 @@ function SideBar({ active, onNavigate }) {
     ));
 
   return (
-    <aside className="sideBar">
+    <aside className={`sideBar${open ? " open" : ""}`}>
       <div className="navbar">
         <p className="sideBar_title_general">General</p>
         <div className="navbar_general">{renderLinks(sideBar.general)}</div>

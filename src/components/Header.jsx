@@ -1,8 +1,9 @@
 import { useState } from "react";
+import { HiMenu } from "react-icons/hi";
 import { appointmentTypes } from "../data/appointments";
 import { addDays, dayLabel } from "../utils/date";
 
-function Header({ today, appointments, onSelectDate, onAdd }) {
+function Header({ today, appointments, onSelectDate, onAdd, onMenu }) {
   const [query, setQuery] = useState("");
   const [showNotes, setShowNotes] = useState(false);
   const [read, setRead] = useState([]);
@@ -11,13 +12,17 @@ function Header({ today, appointments, onSelectDate, onAdd }) {
   const results = term
     ? appointments
         .filter((a) =>
-          `${appointmentTypes[a.type].label} ${a.doctor}`.toLowerCase().includes(term)
+          `${appointmentTypes[a.type].label} ${a.doctor}`
+            .toLowerCase()
+            .includes(term),
         )
         .filter((a) => a.date >= today)
         .slice(0, 6)
     : [];
 
-  const reminders = appointments.filter((a) => a.date >= today && a.date <= addDays(today, 1));
+  const reminders = appointments.filter(
+    (a) => a.date >= today && a.date <= addDays(today, 1),
+  );
   const unread = reminders.filter((a) => !read.includes(a.id)).length;
 
   const choose = (date) => {
@@ -44,13 +49,18 @@ function Header({ today, appointments, onSelectDate, onAdd }) {
   return (
     <header className="header">
       <div className="header_container">
+        <button className="menu_button" onClick={onMenu} aria-label="Open menu">
+          <HiMenu />
+        </button>
         <div className="title">
           <span>Health</span>care.
         </div>
 
         <div className="searchbar_container flex-center">
           <div className="searchbar" onBlur={closeOnBlur(() => setQuery(""))}>
-            <span className="searchbar_icon" aria-hidden="true">🔍</span>
+            <span className="searchbar_icon" aria-hidden="true">
+              🔍
+            </span>
             <input
               type="search"
               className="searchbar_input"
@@ -65,12 +75,19 @@ function Header({ today, appointments, onSelectDate, onAdd }) {
             />
             {term && (
               <ul className="dropdown">
-                {results.length ? results.map(item) : <li className="empty">No upcoming matches</li>}
+                {results.length ? (
+                  results.map(item)
+                ) : (
+                  <li className="empty">No upcoming matches</li>
+                )}
               </ul>
             )}
           </div>
 
-          <div className="notifications" onBlur={closeOnBlur(() => setShowNotes(false))}>
+          <div
+            className="notifications"
+            onBlur={closeOnBlur(() => setShowNotes(false))}
+          >
             <button
               className="notification_icon"
               aria-label={`Notifications, ${unread} unread`}
@@ -86,7 +103,11 @@ function Header({ today, appointments, onSelectDate, onAdd }) {
             {showNotes && (
               <ul className="dropdown dropdown_right">
                 <li className="empty">Today and tomorrow</li>
-                {reminders.length ? reminders.map(item) : <li className="empty">Nothing due</li>}
+                {reminders.length ? (
+                  reminders.map(item)
+                ) : (
+                  <li className="empty">Nothing due</li>
+                )}
               </ul>
             )}
           </div>

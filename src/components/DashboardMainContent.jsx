@@ -13,26 +13,30 @@ function DashboardMainContent({
 }) {
   return (
     <div className="dashboardMainComponent">
-      <DashboardOverview today={today} />
-      <CalendarView
-        today={today}
-        appointments={appointments}
-        selectedDate={selectedDate}
-        onSelectDate={onSelectDate}
-        onBook={onBook}
-        onCancel={onCancel}
-      />
-      <ActivityFeed
-        today={today}
-        selectedDate={selectedDate}
-        appointments={appointments}
-        onSelectDate={onSelectDate}
-      />
-      <UpcomingSchedule
-        today={today}
-        appointments={appointments}
-        onSelect={onSelectDate}
-      />
+      <div className="dashboard_column">
+        <DashboardOverview today={today} />
+        <ActivityFeed
+          today={today}
+          selectedDate={selectedDate}
+          appointments={appointments}
+          onSelectDate={onSelectDate}
+        />
+      </div>
+      <div className="dashboard_column">
+        <CalendarView
+          today={today}
+          appointments={appointments}
+          selectedDate={selectedDate}
+          onSelectDate={onSelectDate}
+          onBook={onBook}
+          onCancel={onCancel}
+        />
+        <UpcomingSchedule
+          today={today}
+          appointments={appointments}
+          onSelect={onSelectDate}
+        />
+      </div>
     </div>
   );
 }

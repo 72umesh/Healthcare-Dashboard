@@ -2,7 +2,6 @@
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  padding-left: 1rem;
 }
 .anatomySection h1 {
   color: var(--color-darkblue);
@@ -18,7 +17,7 @@
 }
 .human_figure {
   position: relative;
-  height: clamp(340px, calc(100vh - 340px), 460px);
+  height: clamp(340px, calc(100vh - 370px), 460px);
 }
 .human_figure img {
   display: block;

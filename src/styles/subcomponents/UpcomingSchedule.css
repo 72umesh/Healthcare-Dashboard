@@ -1,11 +1,22 @@
-.upcomingSchedule { padding: 0 0.25rem; }
-.upcoming_header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
-.upcoming_header button { text-decoration: underline; color: var(--color-darkblue); }
-.day_title { margin: 0.9rem 0 0.5rem; color: var(--color-lightgrey); font-size: 1.1rem; }
+.upcomingSchedule {
+  padding: 0 0.25rem;
+}
+.day_title {
+  margin: 0.9rem 0 0.5rem;
+  color: var(--color-lightgrey);
+  font-size: 1.1rem;
+}
 .eachDay_container {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 0.75rem;
 }
-.eachDay_container > .appointmentCard { transition: transform 0.2s, box-shadow 0.2s; }
-.eachDay_container > .appointmentCard:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.eachDay_container > .appointmentCard {
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.eachDay_container > .appointmentCard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}

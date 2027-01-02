@@ -16,6 +16,7 @@ function App() {
   const [toast, setToast] = useState(null);
   const [showHistory, setShowHistory] = useState(false);
   const [activeLink, setActiveLink] = useState("Dashboard");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     if (!toast) return;
@@ -32,6 +33,7 @@ function App() {
   };
 
   const handleNav = (link) => {
+    setMenuOpen(false);
     if (link.action === "history") return setShowHistory(true);
     if (!link.target) return setToast({ text: `${link.title} is not part of this demo.` });
     setActiveLink(link.title);
@@ -57,9 +59,11 @@ function App() {
         appointments={appointments}
         onSelectDate={openDate}
         onAdd={() => setBookingDate(selectedDate < today ? today : selectedDate)}
+        onMenu={() => setMenuOpen((open) => !open)}
       />
       <main className="main_layout">
-        <SideBar active={activeLink} onNavigate={handleNav} />
+        <SideBar open={menuOpen} active={activeLink} onNavigate={handleNav} />
+        {menuOpen && <div className="backdrop" onClick={() => setMenuOpen(false)} />}
         <DashboardMainContent
           today={today}
           appointments={appointments}

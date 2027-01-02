@@ -1,26 +1,10 @@
-.app {
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-}
+.app { min-height: 100vh; }
 .main_layout {
-  display: flex;
-  flex-direction: row;
-  flex: 1;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: start;
 }
-.main_layout > :nth-child(1) {
-  /* flex: 1; */
-  width: 250px;
-}
-.main_layout > :nth-child(2) {
-  /* flex: 5; */
-  flex: 1;
-}
-@media (max-width: 1150px) {
-  .main_layout > :nth-child(1) {
-    display: none;
-  }
-}
+.backdrop { display: none; }
 .toast_region {
   position: fixed;
   bottom: 1.5rem;
@@ -39,7 +23,15 @@
   color: #fff;
   box-shadow: var(--shadow);
 }
-.toast button {
-  color: var(--color-lightcyan);
-  font-weight: 700;
+.toast button { color: var(--color-lightcyan); font-weight: 700; }
+
+@media (max-width: 1000px) {
+  .main_layout { grid-template-columns: minmax(0, 1fr); }
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    background: rgb(29 38 125 / 0.3);
+  }
 }
