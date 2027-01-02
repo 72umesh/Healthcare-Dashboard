@@ -9,7 +9,7 @@ function DashboardMainContent({ today, appointments }) {
 
   return (
     <div className="dashboardMainComponent">
-      <DashboardOverview />
+      <DashboardOverview today={today} />
       <CalendarView
         today={today}
         appointments={appointments}

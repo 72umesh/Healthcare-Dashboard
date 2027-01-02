@@ -1,36 +1,50 @@
-import { MdKeyboardArrowDown } from "react-icons/md";
+import { useState } from "react";
 import { FaArrowRight } from "react-icons/fa6";
 import StatusCard from "../container/StatusCard";
-import statusCardData from "../../data/statusCardData";
+import healthData from "../../data/statusCardData";
+import { addDays } from "../../utils/date";
 
-function HealthStatusCard() {
+function HealthStatusCard({ today, period, onPeriodChange, selected, onSelect }) {
+  const [showDetails, setShowDetails] = useState(false);
+  const current = healthData.find((d) => d.id === selected);
+
   return (
     <div className="healthStatusCard">
-      <p className="healthStatus_Detail">
-        This Week
-        <span>
-          {" "}
-          <MdKeyboardArrowDown />
-        </span>
-      </p>
+      <select
+        className="period_select"
+        value={period}
+        onChange={(e) => onPeriodChange(e.target.value)}
+        aria-label="Health summary period"
+      >
+        <option value="week">This Week</option>
+        <option value="month">This Month</option>
+      </select>
       <div className="statusCard_container">
-        {statusCardData.map((data, index) => (
-          <StatusCard
-            key={index}
-            icon={data.icon}
-            title={data.title}
-            date={data.date}
-            color={data.color}
-          />
-        ))}
+        {healthData
+          .filter((d) => d.card)
+          .map((data) => (
+            <StatusCard
+              key={data.id}
+              data={data}
+              score={data.score[period]}
+              checkedOn={addDays(today, -data.checkedDaysAgo)}
+              selected={selected === data.id}
+              onSelect={() => onSelect(data.id)}
+            />
+          ))}
       </div>
-      <p className="healthStatus_Detail">
-        Details
-        <span>
-          {" "}
-          <FaArrowRight />
-        </span>
-      </p>
+      <button
+        className="details_button"
+        aria-expanded={showDetails}
+        onClick={() => setShowDetails(!showDetails)}
+      >
+        {showDetails ? "Hide details" : "Details"} <FaArrowRight aria-hidden="true" />
+      </button>
+      {showDetails && (
+        <p className="health_note">
+          <strong>{current.title}.</strong> {current.note}
+        </p>
+      )}
     </div>
   );
 }

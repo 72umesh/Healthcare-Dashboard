@@ -1,18 +1,31 @@
-function StatusCard(props) {
+import { statusFor } from "../../data/statusCardData";
+import { format } from "../../utils/date";
+
+function StatusCard({ data, score, checkedOn, selected, onSelect }) {
+  const Icon = data.icon;
+  const status = statusFor(score);
+
   return (
-    <div className="statusCard">
-      <div className="statusCard_header">
-        <props.icon className="statusCard_Icon" />
-        <h3>{props.title}</h3>
-      </div>
-      <p className="date">{props.date}</p>
-      <div className="statusbar_container">
-        <span
-          style={{ backgroundColor: `${props.color}` }}
-          className="status_bar"
-        ></span>
-      </div>
-    </div>
+    <button
+      className={`statusCard${selected ? " selected" : ""}`}
+      aria-pressed={selected}
+      onClick={onSelect}
+    >
+      <span className="statusCard_header">
+        <Icon className="statusCard_Icon" aria-hidden="true" />
+        <strong>{data.title}</strong>
+      </span>
+      <span className="date">
+        Checked {format(checkedOn, { day: "numeric", month: "short" })}
+      </span>
+      <span className="statusbar_container">
+        <span className="status_bar" style={{ width: `${score}%`, backgroundColor: status.color }} />
+      </span>
+      <span className="status_text">
+        <span>{status.label}</span>
+        <span>{score}%</span>
+      </span>
+    </button>
   );
 }
 export default StatusCard;

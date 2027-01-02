@@ -1,60 +1,84 @@
 .anatomySection {
   display: flex;
   flex-direction: column;
+  gap: 0.6rem;
+  padding-left: 1rem;
 }
-
 .anatomySection h1 {
-  margin: 0.8rem 1rem 0.2rem;
   color: var(--color-darkblue);
 }
-.anatomySection_container {
-  position: relative;
-  display: flex;
-  flex: 1;
-  justify-content: center;
-  padding: 15px;
-  margin: 0 1rem;
-}
 .human_body {
+  flex: 1;
   display: flex;
   justify-content: center;
-  height: 100%;
-  width: 80%;
+  align-items: center;
+  padding: 1rem;
   border-radius: 15px;
-  background-color: var(--color-lightblue);
+  background: var(--color-lightblue);
 }
-.human_body img {
-  object-fit: cover;
+.human_figure {
+  position: relative;
+  height: clamp(340px, calc(100vh - 340px), 460px);
 }
-.healthy_heart,
-.healthy_leg {
+.human_figure img {
+  display: block;
+  height: 100%;
+  width: auto;
+  mix-blend-mode: multiply;
+}
+
+.hotspot {
   position: absolute;
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--dot);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+  transition: box-shadow 0.2s;
+}
+.hotspot:hover,
+.hotspot.selected {
+  box-shadow: 0 0 0 5px var(--color-lightcyan);
+}
+.hotspot.selected,
+.hotspot:hover {
+  z-index: 2;
+}
+.hotspot_label {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 14px);
+  transform: translateY(-50%);
+  white-space: nowrap;
   padding: 3px 10px;
   border-radius: 5px;
-  text-align: center;
-}
-
-.healthy_heart {
-  top: 6rem;
-  right: 0;
-  background-color: var(--color-darkblue);
+  background: var(--color-darkblue);
   color: #fff;
+  font-size: 0.9rem;
 }
-.healthy_leg {
-  bottom: 6.5rem;
-  left: 0;
-  background-color: var(--color-lightcyan);
+.hotspot_bone .hotspot_label,
+.hotspot_lungs .hotspot_label {
+  left: auto;
+  right: calc(100% + 14px);
 }
-
-@media (max-width: 600px) {
-  .healthy_heart,
-  .healthy_leg {
-    padding: 1.5px 10px;
+.hotspot_bone .hotspot_label {
+  background: var(--color-lightcyan);
+  color: #111;
+}
+@media (max-width: 400px) {
+  .human_figure {
+    height: 400px;
   }
-  .healthy_heart {
-    top: 10rem;
+  .hotspot_label {
+    font-size: 0.8rem;
+    padding: 2px 6px;
+    left: calc(100% + 8px);
   }
-  .healthy_leg {
-    bottom: 15rem;
+  .hotspot_bone .hotspot_label,
+  .hotspot_lungs .hotspot_label {
+    left: auto;
+    right: calc(100% + 8px);
   }
 }
